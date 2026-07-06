@@ -1,4 +1,4 @@
-package com.example.lending;
+﻿package com.example.lending;
 
 import java.math.BigDecimal;
 import java.time.LocalDate;
@@ -62,7 +62,7 @@ public class LoanEligibilityService {
         // Decision routing
         if (!stableEmployment) {
             return LoanDecision.manualReview(
-                "Employment history under " + MIN_EMPLOYMENT_MONTHS + " months — requires underwriter review",
+                "Employment history under " + MIN_EMPLOYMENT_MONTHS + " months - requires underwriter review",
                 baseRate.add(new BigDecimal("0.75")));
         }
 

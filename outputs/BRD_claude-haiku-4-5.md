@@ -1,4 +1,4 @@
-# Business Requirements Document
+﻿# Business Requirements Document
 ## Loan Eligibility & Pricing Engine
 
 ---
@@ -78,10 +78,10 @@ END
 ## 4. Actors & Inputs
 
 ### Primary Actors
-- **Loan Applicant** — provides personal and financial information
-- **Automated System** — executes eligibility rules and generates decision
-- **Underwriter** — reviews flagged applications requiring manual judgment
-- **Loan Officer** — communicates decision and terms to applicant
+- **Loan Applicant** - provides personal and financial information
+- **Automated System** - executes eligibility rules and generates decision
+- **Underwriter** - reviews flagged applications requiring manual judgment
+- **Loan Officer** - communicates decision and terms to applicant
 
 ### Required Input Data
 
@@ -103,17 +103,17 @@ END
 
 ### Explicit Assumptions in Current Design
 
-1. **Monthly Debt Definition** — "Monthly debt" is assumed to include all recurring obligations (credit cards, auto loans, mortgages, student loans, etc.). *Verify: Does this include child support, alimony, or court-ordered payments?*
+1. **Monthly Debt Definition** - "Monthly debt" is assumed to include all recurring obligations (credit cards, auto loans, mortgages, student loans, etc.). *Verify: Does this include child support, alimony, or court-ordered payments?*
 
-2. **Monthly Income Definition** — "Monthly income" is assumed to be gross income before taxes. *Verify: Should this be net income? Should it include bonuses, commissions, or investment income?*
+2. **Monthly Income Definition** - "Monthly income" is assumed to be gross income before taxes. *Verify: Should this be net income? Should it include bonuses, commissions, or investment income?*
 
-3. **Employment Tenure Calculation** — Tenure is measured from employment start date to today. *Verify: Should gaps in employment be considered, or only current continuous tenure?*
+3. **Employment Tenure Calculation** - Tenure is measured from employment start date to today. *Verify: Should gaps in employment be considered, or only current continuous tenure?*
 
-4. **Existing Customer Definition** — An applicant is flagged as "existing customer" if they have a prior relationship with the lender. *Verify: What constitutes an existing customer? (e.g., prior loan, deposit account, minimum account age?)*
+4. **Existing Customer Definition** - An applicant is flagged as "existing customer" if they have a prior relationship with the lender. *Verify: What constitutes an existing customer? (e.g., prior loan, deposit account, minimum account age?)*
 
-5. **Current Date** — System uses today's date to calculate employment tenure. *Verify: Should this be the application submission date instead?*
+5. **Current Date** - System uses today's date to calculate employment tenure. *Verify: Should this be the application submission date instead?*
 
-6. **Bankruptcy Status** — Only "active" bankruptcies trigger rejection. *Verify: What is the definition of "active"? (e.g., Chapter 7 vs. Chapter 13, discharged vs. ongoing?)*
+6. **Bankruptcy Status** - Only "active" bankruptcies trigger rejection. *Verify: What is the definition of "active"? (e.g., Chapter 7 vs. Chapter 13, discharged vs. ongoing?)*
 
 ### Identified Gaps & Ambiguities
 
@@ -134,11 +134,11 @@ END
 
 ### Recommended Clarifications for Stakeholders
 
-1. **Debt-to-Income Calculation Precision** — Confirm rounding method and whether the 43% threshold is a hard stop or a guideline.
-2. **Rate Discount Stacking** — Confirm that all applicable discounts stack (e.g., strong credit + existing customer + low DTI all apply simultaneously).
-3. **Manual Review SLA** — Define expected turnaround time for underwriter review and decision communication.
-4. **Rate Lock Period** — Specify how long the calculated rate is valid before the applicant must accept or reapply.
-5. **Regulatory Compliance** — Confirm this system complies with Fair Lending Act, Equal Credit Opportunity Act (ECOA), and state-specific lending regulations.
+1. **Debt-to-Income Calculation Precision** - Confirm rounding method and whether the 43% threshold is a hard stop or a guideline.
+2. **Rate Discount Stacking** - Confirm that all applicable discounts stack (e.g., strong credit + existing customer + low DTI all apply simultaneously).
+3. **Manual Review SLA** - Define expected turnaround time for underwriter review and decision communication.
+4. **Rate Lock Period** - Specify how long the calculated rate is valid before the applicant must accept or reapply.
+5. **Regulatory Compliance** - Confirm this system complies with Fair Lending Act, Equal Credit Opportunity Act (ECOA), and state-specific lending regulations.
 
 ---
 

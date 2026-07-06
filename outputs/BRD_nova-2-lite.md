@@ -1,4 +1,4 @@
-## Business Requirements Document: Loan Eligibility Process
+﻿## Business Requirements Document: Loan Eligibility Process
 
 ### 1. Executive Summary
 
@@ -25,22 +25,22 @@ This process determines whether a customer’s loan application should be approv
 
 The evaluation follows this sequence:
 
-1. **Hard Rejections** — Apply rules R01 through R05 in order. If any condition is met, the application is immediately rejected with a specific reason.
-2. **Calculate DTI** — Determine the applicant’s debt-to-income ratio by dividing monthly debt by monthly income.
-3. **Calculate Employment Duration** — Measure the number of months the applicant has been employed.
-4. **Determine Interest Rate** — Start with a base rate of 7.50%. Apply discounts I02, I03, and I04 in that order if the applicant qualifies.
-5. **Manual Review Checks** — 
+1. **Hard Rejections** - Apply rules R01 through R05 in order. If any condition is met, the application is immediately rejected with a specific reason.
+2. **Calculate DTI** - Determine the applicant’s debt-to-income ratio by dividing monthly debt by monthly income.
+3. **Calculate Employment Duration** - Measure the number of months the applicant has been employed.
+4. **Determine Interest Rate** - Start with a base rate of 7.50%. Apply discounts I02, I03, and I04 in that order if the applicant qualifies.
+5. **Manual Review Checks** - 
     - If employment duration is less than 24 months (R06), refer for manual review and increase the rate by 0.75%.
     - If the requested amount exceeds $250,000 and the credit score is below 740 (R07), refer for manual review with the calculated rate.
-6. **Approval** — If the application passes all checks, approve it with the calculated interest rate.
+6. **Approval** - If the application passes all checks, approve it with the calculated interest rate.
 
 ### 4. Actors & Inputs
 
 **Actors:**
 
-- **Loan Officer** — Submits the application and receives the decision.
-- **Underwriter** — Reviews applications flagged for manual review.
-- **System** — Performs automated evaluations and calculations.
+- **Loan Officer** - Submits the application and receives the decision.
+- **Underwriter** - Reviews applications flagged for manual review.
+- **System** - Performs automated evaluations and calculations.
 
 **Inputs Required:**
 

@@ -1,4 +1,4 @@
-# Prompt Design Notes
+﻿# Prompt Design Notes
 
 Why the prompt in `generate_brd.py` looks the way it does:
 
@@ -15,12 +15,12 @@ Why the prompt in `generate_brd.py` looks the way it does:
    every threshold instead of summarizing vaguely. Easy to audit against the code.
 
 5. **Assumptions & Gaps section.** Gives the model a sanctioned place to express
-   uncertainty — dramatically reduces hallucinated requirements.
+   uncertainty - dramatically reduces hallucinated requirements.
 
 6. **temperature=0.2.** Requirements extraction is a factual task; low temperature
    trades creativity for consistency and repeatability.
 
 Experiment ideas if you have time:
-- Remove the "Do NOT mention Java" line and watch quality drop — great demo of prompt impact.
+- Remove the "Do NOT mention Java" line and watch quality drop - great demo of prompt impact.
 - Raise temperature to 0.9 and compare run-to-run variance.
 - Ask for JSON output instead of Markdown (path toward automation).

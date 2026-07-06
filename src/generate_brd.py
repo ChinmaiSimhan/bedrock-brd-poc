@@ -1,4 +1,4 @@
-"""
+﻿"""
 POC: Generate a Business Requirements Document (BRD) from Java source code
 using AWS Bedrock foundation models.
 
@@ -12,13 +12,13 @@ TWO models so we can compare quality vs cost.
 HOW BEDROCK INVOCATION WORKS (the learning bit)
 -----------------------------------------------
 1. boto3 creates a signed HTTPS request to the Bedrock Runtime endpoint
-   in your chosen region. Your IAM credentials sign it (SigV4) — no API
+   in your chosen region. Your IAM credentials sign it (SigV4) - no API
    keys in code, which is a big enterprise selling point.
 2. We use the `converse` API. Older tutorials use `invoke_model`, which
    requires a DIFFERENT JSON body per provider (Anthropic format vs
    Amazon format vs Meta format...). `converse` unifies this: one request
    shape works across all models, so swapping models = changing one string.
-3. Bedrock does not train on your prompts, and traffic stays inside AWS —
+3. Bedrock does not train on your prompts, and traffic stays inside AWS -
    this is why enterprises use Bedrock instead of calling model vendors
    directly.
 
@@ -40,7 +40,7 @@ from pathlib import Path
 REGION = "us-east-1"  # Bedrock model availability varies by region; us-east-1
                       # has the widest catalog. Change if your org mandates one.
 
-# Model IDs — find these in Bedrock console > Model catalog.
+# Model IDs - find these in Bedrock console > Model catalog.
 # The "us." prefix means a cross-region INFERENCE PROFILE: AWS may route the
 # request to any US region for capacity. Many newer models are ONLY invokable
 # via these profiles, not by their bare model ID.
@@ -55,7 +55,7 @@ MODELS = {
 }
 # NOTE: We originally targeted Claude Sonnet 5 / Fable 5 (frontier tier), but
 # premium Anthropic models returned AccessDeniedException ("not available for
-# this account") on a free-plan credit account — frontier access appears gated
+# this account") on a free-plan credit account - frontier access appears gated
 # behind paid tiers. Haiku 4.5 is the Anthropic tier available to us. This is
 # itself a real finding: model *access* is a procurement consideration on Bedrock.
 
@@ -81,12 +81,12 @@ SYSTEM_PROMPT = (
 USER_PROMPT_TEMPLATE = """Analyze the following Java source code and produce a formal
 Business Requirements Document (BRD) in Markdown with these sections:
 
-1. Executive Summary — what business capability this code implements, in plain English
-2. Business Rules — every rule, threshold, and tier found in the code, in a table
+1. Executive Summary - what business capability this code implements, in plain English
+2. Business Rules - every rule, threshold, and tier found in the code, in a table
    with columns: Rule ID | Description | Values/Thresholds | Outcome
-3. Decision Flow — describe the order in which rules are applied
-4. Actors & Inputs — who/what provides the data this process needs
-5. Assumptions & Gaps — anything ambiguous or missing that a stakeholder should verify
+3. Decision Flow - describe the order in which rules are applied
+4. Actors & Inputs - who/what provides the data this process needs
+5. Assumptions & Gaps - anything ambiguous or missing that a stakeholder should verify
 
 Do NOT mention Java, classes, or methods in sections 1-4. Translate everything
 into business language a loan officer would understand.
